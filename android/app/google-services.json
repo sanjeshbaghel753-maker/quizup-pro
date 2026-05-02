@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "824507571079",
+    "project_id": "mcqapp-8b01f",
+    "storage_bucket": "mcqapp-8b01f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:824507571079:android:81de6751f41aa565185122",
+        "android_client_info": {
+          "package_name": "com.example.mcq_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAeyCQirHWBe4P2-qzXXyI4bTgWiy5r6Oo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
