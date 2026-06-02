@@ -11,10 +11,10 @@ class UserService {
 
     if (!doc.exists) {
       await ref.set({
-        'name': user.displayName,
-        'email': user.email,
+        'name': user.displayName ?? 'User',
+        'email': user.email ?? '',
         'score': 0,
-        'createdAt': DateTime.now(),
+        'createdAt': FieldValue.serverTimestamp(),
       });
     }
   }

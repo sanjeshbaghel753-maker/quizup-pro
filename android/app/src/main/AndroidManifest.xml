@@ -1,17 +1,20 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- 🔥 INTERNET PERMISSION (Firebase + Ads + Google Sign-In के लिए जरूरी) -->
+    <!-- 🔥 INTERNET PERMISSION -->
     <uses-permission android:name="android.permission.INTERNET"/>
 
-    <application
-        android:label="QuizUp"
-        android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 
-        <!-- ✅ AdMob App ID (TEST MODE) -->
+
+    <application
+        android:label="QuizUp Pro"
+        android:name="${applicationName}"
+        android:icon="@mipmap/launcher_icon">
+
+        <!-- ✅ REAL AdMob App ID (Updated) -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713"/>
+            android:value="ca-app-pub-3597317159152104~4959917909"/>
 
         <activity
             android:name=".MainActivity"
@@ -34,7 +37,7 @@
 
         </activity>
 
-        <!-- Flutter embedding -->
+        <!-- Fixed Flutter embedding: Ise 2 hi rehne dein, yahan Ad ID nahi aati -->
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />

@@ -4,7 +4,7 @@ InterstitialAd? _interstitialAd;
 
 void loadAd() {
   InterstitialAd.load(
-    adUnitId: 'ca-app-pub-3940256099942544/1033173712', // TEST
+    adUnitId: 'ca-app-pub-3597317159152104/3957827424', // TEST
     request: const AdRequest(),
     adLoadCallback: InterstitialAdLoadCallback(
       onAdLoaded: (ad) {

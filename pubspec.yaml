@@ -5,18 +5,17 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.11.5
+  sdk: ">=3.0.0 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
-
   cupertino_icons: ^1.0.8
 
-  # 🔥 Firebase Core
-  firebase_core: ^2.30.0
-  cloud_firestore: ^4.17.0
-  firebase_auth: ^4.16.0
+  # 🔥 Firebase
+  firebase_core: ^4.7.0
+  firebase_auth: ^6.4.0
+  cloud_firestore: ^6.3.0
 
   # 🔥 Google Sign-In
   google_sign_in: ^6.2.1
@@ -25,22 +24,25 @@ dependencies:
   shared_preferences: ^2.5.5
 
   # 🔥 Ads
-  google_mobile_ads: ^5.1.0
+  google_mobile_ads: ^8.0.0
+  share_plus: ^13.1.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
-  flutter_lints: ^6.0.0
-
-  # App icon generator
+  flutter_lints: ^3.0.0
+  # ✅ Logo generator tool
   flutter_launcher_icons: ^0.13.1
 
-# ✅ ICON CONFIG
+# ✅ Logo Configuration
 flutter_launcher_icons:
-  android: true
+  android: "launcher_icon"
   ios: true
-  image_path: assets/icon.png
+  image_path: "assets/logo.png" # 👈 Check karlo aapki image ka naam 'logo.png' hi hai na?
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/logo.png"
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/ # 👈 Ye zaroori hai taaki flutter image ko pehchan sake

@@ -9,18 +9,24 @@ class RewardService {
 
     if (user == null) return;
 
-    await _db.collection('users').doc(user.uid).update({
+    await _db.collection('users').doc(user.uid).set({
       'points': FieldValue.increment(points),
       'adsWatched': FieldValue.increment(1),
-    });
+    }, SetOptions(merge: true));
   }
 
   Future<int> getPoints() async {
     final user = FirebaseAuth.instance.currentUser;
 
-    final doc =
-        await _db.collection('users').doc(user!.uid).get();
+    if (user == null) return 0;
 
-    return doc['points'] ?? 0;
+    final doc =
+        await _db.collection('users').doc(user.uid).get();
+
+    final data = doc.data();
+
+    if (data == null) return 0;
+
+    return (data['points'] ?? 0) as int;
   }
 }

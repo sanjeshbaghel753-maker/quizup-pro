@@ -6,9 +6,12 @@ class QuizRepository {
   final FirebaseService _service = FirebaseService();
 
   Future<List<QuestionModel>> getQuestions(
-      String categoryId, String levelId) async {
+    String subjectId,
+    String chapterId,
+    String levelId,
+  ) async {
     final snapshot = await _service.getCollectionOnce(
-      FirestorePaths.questions(categoryId, levelId),
+      FirestorePaths.questions(subjectId, chapterId, levelId),
     );
 
     return snapshot.docs

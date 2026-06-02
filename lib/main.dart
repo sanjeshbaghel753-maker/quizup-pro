@@ -1,21 +1,23 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart'; // ✅ ADD
+import 'package:google_mobile_ads/google_mobile_ads.dart'; 
 
 import 'firebase_options.dart';
 import 'app/app.dart';
 import 'features/auth/login_screen.dart';
 
 void main() async {
+  // 1. Flutter binding ensure karna zaroori hai
   WidgetsFlutterBinding.ensureInitialized();
 
-  // 🔥 Firebase init
+  // 2. Firebase initialize karna (options ke saath)
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  // 🔥 AdMob init (VERY IMPORTANT)
+  // 3. AdMob SDK initialize karna (VERY IMPORTANT)
+  // Iske bina ads load nahi honge
   await MobileAds.instance.initialize();
 
   runApp(const MyAppWrapper());
@@ -30,22 +32,24 @@ class MyAppWrapper extends StatelessWidget {
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
 
-        /// 🔄 Loading
+        // 🔄 Jab tak login status check ho raha hai
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const MaterialApp(
+            debugShowCheckedModeBanner: false,
             home: Scaffold(
               body: Center(child: CircularProgressIndicator()),
             ),
           );
         }
 
-        /// ✅ User logged in
+        // ✅ Agar user logged in hai, toh main app par le jao
         if (snapshot.hasData) {
           return const MyApp();
         }
 
-        /// ❌ Not logged in
+        // ❌ Agar logged in nahi hai, toh login screen dikhao
         return const MaterialApp(
+          debugShowCheckedModeBanner: false,
           home: LoginScreen(),
         );
       },

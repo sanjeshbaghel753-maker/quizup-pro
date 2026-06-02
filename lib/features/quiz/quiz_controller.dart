@@ -8,8 +8,19 @@ class QuizController {
   int currentIndex = 0;
   int score = 0;
 
-  Future<void> loadQuestions(String category, String level) async {
-    questions = await _repo.getQuestions(category, level);
+  Future<void> loadQuestions(
+    String subjectId,
+    String chapterId,
+    String levelId,
+  ) async {
+    questions = await _repo.getQuestions(
+      subjectId,
+      chapterId,
+      levelId,
+    );
+
+    currentIndex = 0;
+    score = 0;
   }
 
   QuestionModel get currentQuestion => questions[currentIndex];
@@ -24,5 +35,6 @@ class QuizController {
     }
   }
 
-  bool get isFinished => currentIndex >= questions.length - 1;
+  bool get isFinished => questions.isNotEmpty &&
+      currentIndex >= questions.length - 1;
 }
